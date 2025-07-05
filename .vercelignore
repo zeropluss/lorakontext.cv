@@ -1,0 +1,13 @@
+# Local environment files
+.env*.local
+.env
+
+# Build artifacts
+.next/
+out/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log 
