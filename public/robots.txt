@@ -1,0 +1,32 @@
+User-agent: *
+Allow: /
+
+# Important pages for SEO
+Allow: /about
+Allow: /blog
+Allow: /contact
+Allow: /privacy
+Allow: /terms
+
+# Allow specific blog articles
+Allow: /blog/ai-voice-technology-2024
+Allow: /blog/voice-cloning-ethics
+Allow: /blog/text-to-speech-guide
+
+# Block auth pages from crawling
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /dashboard
+Disallow: /auth
+Disallow: /api
+
+# Block temporary files
+Disallow: /*.json
+Disallow: /*.xml$
+Disallow: /app/
+
+# Sitemap location
+Sitemap: https://lorakontext.cv/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1

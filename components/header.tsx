@@ -23,10 +23,11 @@ export default function Header({ user }: HeaderProps) {
 
   // Main navigation items that are always shown
   const mainNavItems: NavItem[] = [
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+    { label: "Contact", href: "/contact" },
     { label: "Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contact", href: "#contact" },
   ];
 
   // Dashboard items - empty array as we don't want navigation items in dashboard

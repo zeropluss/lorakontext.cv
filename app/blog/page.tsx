@@ -132,6 +132,46 @@ export default function BlogPage() {
       date: '2024-08-08',
       author: 'Voice Workshop Team',
       featured: false
+    },
+    {
+      id: 7,
+      slug: 'voice-ai-content-creation',
+      title: {
+        en: 'How AI Voices Are Revolutionizing Content Creation',
+        zh: 'AI语音如何革命化内容创作'
+      },
+      excerpt: {
+        en: 'Explore how content creators are leveraging AI voice technology to produce engaging multimedia content faster than ever.',
+        zh: '探索内容创作者如何利用AI语音技术比以往更快地制作引人入胜的多媒体内容。'
+      },
+      category: {
+        en: 'Content Creation',
+        zh: '内容创作'
+      },
+      readTime: '6 min read',
+      date: '2024-08-12',
+      author: 'Voice Workshop Team',
+      featured: false
+    },
+    {
+      id: 8,
+      slug: 'multilingual-voice-synthesis',
+      title: {
+        en: 'Multilingual Voice Synthesis: Breaking Language Barriers',
+        zh: '多语言语音合成：打破语言障碍'
+      },
+      excerpt: {
+        en: 'Learn how advanced multilingual voice synthesis is making global communication more accessible and inclusive.',
+        zh: '了解先进的多语言语音合成如何使全球交流更加便捷和包容。'
+      },
+      category: {
+        en: 'Technology',
+        zh: '技术'
+      },
+      readTime: '8 min read',
+      date: '2024-08-10',
+      author: 'Voice Workshop Team',
+      featured: false
     }
   ];
 

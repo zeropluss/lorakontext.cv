@@ -9,31 +9,31 @@ const footerLinks = [
   {
     title: "Product",
     links: [
+      { label: "Voice Generator", href: "/" },
+      { label: "Voice Manager", href: "/voice-manager" },
       { label: "Features", href: "#features" },
       { label: "Pricing", href: "#pricing" },
-      { label: "Documentation", href: "#docs" },
-      { label: "Changelog", href: "#changelog" },
-      { label: "Integration", href: "#integration" },
+      { label: "FAQ", href: "#faq" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Blog", href: "#blog" },
-      { label: "Careers", href: "#careers" },
-      { label: "Contact", href: "#contact" },
-      { label: "Partners", href: "#partners" },
+      { label: "About", href: "/about" },
+      { label: "Blog", href: "/blog" },
+      { label: "Contact", href: "/contact" },
+      { label: "Support", href: "/contact" },
+      { label: "Community", href: "/blog" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: "#privacy" },
-      { label: "Terms", href: "#terms" },
-      { label: "License", href: "#license" },
-      { label: "Security", href: "#security" },
-      { label: "Compliance", href: "#compliance" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+      { label: "Cookie Policy", href: "/privacy" },
+      { label: "Responsible AI", href: "/blog/voice-cloning-ethics" },
+      { label: "Data Security", href: "/privacy" },
     ],
   },
 ];
@@ -69,8 +69,8 @@ export function Footer() {
           <div className="col-span-full lg:col-span-2">
             <Logo />
             <p className="mt-4 text-sm text-muted-foreground">
-              Starter kit for your next project. Built with Next.js and
-              Creem.io.
+              Professional AI voice generation platform. Create natural,
+              high-quality voices for all your content needs.
             </p>
           </div>
           <div className="col-span-2 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-4">
@@ -94,11 +94,7 @@ export function Footer() {
         </div>
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row">
           <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            Built by{" "}
-            <Link href="#" className="font-medium underline underline-offset-4">
-              Raphael Starter
-            </Link>
-            .
+            © 2024 Voice Workshop. All rights reserved.
           </p>
         </div>
       </div>
