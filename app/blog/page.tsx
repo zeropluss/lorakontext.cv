@@ -1,376 +1,348 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { Calendar, Clock, User, ArrowRight, Globe, Search } from 'lucide-react';
+import { Calendar, Clock, User, ArrowRight, TrendingUp, Eye, MessageCircle, Search, Filter } from 'lucide-react';
 
 export default function BlogPage() {
-  const [locale, setLocale] = useState<'zh' | 'en'>('en');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const toggleLocale = () => {
-    setLocale(locale === 'zh' ? 'en' : 'zh');
+  const featuredPost = {
+    title: "The Future of LoRA: Trends and Innovations in Parameter-Efficient Fine-Tuning",
+    excerpt: "Explore the latest developments in Low-Rank Adaptation techniques, from QLoRA to multi-modal applications, and what they mean for the future of AI model training.",
+    author: "Dr. Sarah Chen",
+    date: "Jan 15, 2025",
+    readTime: "8 min read",
+    views: "12.5K",
+    comments: 47,
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop&crop=center",
+    tags: ["LoRA", "Research", "Trends", "Future"]
   };
 
-  const blogPosts = [
+  const recentPosts = [
     {
-      id: 1,
-      slug: 'ai-voice-technology-2024',
-      title: {
-        en: 'The Future of AI Voice Technology in 2024',
-        zh: '2024年AI语音技术的未来'
-      },
-      excerpt: {
-        en: 'Discover the latest advancements in AI voice synthesis and how they\'re transforming content creation across industries.',
-        zh: '探索AI语音合成的最新进展，以及它们如何改变各行业的内容创作。'
-      },
-      category: {
-        en: 'Technology',
-        zh: '技术'
-      },
-      readTime: '5 min read',
-      date: '2024-08-20',
-      author: 'Voice Workshop Team',
-      featured: true
+      title: "Optimizing Memory Usage in Large-Scale LoRA Training",
+      excerpt: "Learn advanced techniques to reduce memory consumption during LoRA training while maintaining performance.",
+      author: "Alex Rodriguez",
+      date: "Jan 12, 2025",
+      readTime: "6 min read",
+      category: "Technical",
+      image: "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=400&h=200&fit=crop&crop=center"
     },
     {
-      id: 2,
-      slug: 'voice-cloning-ethics',
-      title: {
-        en: 'Voice Cloning Technology: Ethics and Best Practices',
-        zh: '语音克隆技术：伦理与最佳实践'
-      },
-      excerpt: {
-        en: 'Understanding the ethical considerations and responsible use of voice cloning technology in modern applications.',
-        zh: '了解现代应用中语音克隆技术的伦理考量和负责任使用。'
-      },
-      category: {
-        en: 'Ethics',
-        zh: '伦理'
-      },
-      readTime: '7 min read',
-      date: '2024-08-18',
-      author: 'Voice Workshop Team',
-      featured: true
+      title: "Context Window Scaling: From 2K to 1M Tokens",
+      excerpt: "Deep dive into the evolution of context windows and techniques for handling extremely long sequences.",
+      author: "Maria Petrov",
+      date: "Jan 10, 2025",
+      readTime: "10 min read",
+      category: "Research",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop&crop=center"
     },
     {
-      id: 3,
-      slug: 'text-to-speech-guide',
-      title: {
-        en: 'Complete Guide to Text-to-Speech Technology',
-        zh: '文本转语音技术完整指南'
-      },
-      excerpt: {
-        en: 'A comprehensive guide covering everything you need to know about text-to-speech technology and its applications.',
-        zh: '全面指南，涵盖您需要了解的有关文本转语音技术及其应用的一切。'
-      },
-      category: {
-        en: 'Guide',
-        zh: '指南'
-      },
-      readTime: '10 min read',
-      date: '2024-08-15',
-      author: 'Voice Workshop Team',
-      featured: false
+      title: "Real-World LoRA Applications: Case Studies from Industry",
+      excerpt: "Explore how major tech companies are using LoRA techniques in production environments.",
+      author: "David Kim",
+      date: "Jan 8, 2025",
+      readTime: "7 min read",
+      category: "Industry",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop&crop=center"
     },
     {
-      id: 4,
-      slug: 'voice-ai-content-creation',
-      title: {
-        en: 'How AI Voices Are Revolutionizing Content Creation',
-        zh: 'AI语音如何革命化内容创作'
-      },
-      excerpt: {
-        en: 'Explore how content creators are leveraging AI voice technology to produce engaging multimedia content faster than ever.',
-        zh: '探索内容创作者如何利用AI语音技术比以往更快地制作引人入胜的多媒体内容。'
-      },
-      category: {
-        en: 'Content Creation',
-        zh: '内容创作'
-      },
-      readTime: '6 min read',
-      date: '2024-08-12',
-      author: 'Voice Workshop Team',
-      featured: false
+      title: "Attention Mechanisms Explained: The Foundation of Modern AI",
+      excerpt: "A comprehensive guide to understanding attention mechanisms and their role in transformer models.",
+      author: "Lisa Wang",
+      date: "Jan 5, 2025",
+      readTime: "12 min read",
+      category: "Tutorial",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop&crop=center"
     },
     {
-      id: 5,
-      slug: 'multilingual-voice-synthesis',
-      title: {
-        en: 'Multilingual Voice Synthesis: Breaking Language Barriers',
-        zh: '多语言语音合成：打破语言障碍'
-      },
-      excerpt: {
-        en: 'Learn how advanced multilingual voice synthesis is making global communication more accessible and inclusive.',
-        zh: '了解先进的多语言语音合成如何使全球交流更加便捷和包容。'
-      },
-      category: {
-        en: 'Technology',
-        zh: '技术'
-      },
-      readTime: '8 min read',
-      date: '2024-08-10',
-      author: 'Voice Workshop Team',
-      featured: false
+      title: "Building Custom LoRA Implementations: A Developer's Guide",
+      excerpt: "Step-by-step tutorial on creating your own LoRA implementations from scratch using PyTorch.",
+      author: "Michael Zhang",
+      date: "Jan 3, 2025",
+      readTime: "15 min read",
+      category: "Development",
+      image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=200&fit=crop&crop=center"
     },
     {
-      id: 6,
-      slug: 'voice-ai-accessibility',
-      title: {
-        en: 'Voice AI: Enhancing Digital Accessibility',
-        zh: '语音AI：增强数字无障碍'
-      },
-      excerpt: {
-        en: 'Discover how voice AI technology is creating more inclusive digital experiences for people with disabilities.',
-        zh: '探索语音AI技术如何为残障人士创造更具包容性的数字体验。'
-      },
-      category: {
-        en: 'Accessibility',
-        zh: '无障碍'
-      },
-      readTime: '5 min read',
-      date: '2024-08-08',
-      author: 'Voice Workshop Team',
-      featured: false
-    },
-    {
-      id: 7,
-      slug: 'voice-ai-content-creation',
-      title: {
-        en: 'How AI Voices Are Revolutionizing Content Creation',
-        zh: 'AI语音如何革命化内容创作'
-      },
-      excerpt: {
-        en: 'Explore how content creators are leveraging AI voice technology to produce engaging multimedia content faster than ever.',
-        zh: '探索内容创作者如何利用AI语音技术比以往更快地制作引人入胜的多媒体内容。'
-      },
-      category: {
-        en: 'Content Creation',
-        zh: '内容创作'
-      },
-      readTime: '6 min read',
-      date: '2024-08-12',
-      author: 'Voice Workshop Team',
-      featured: false
-    },
-    {
-      id: 8,
-      slug: 'multilingual-voice-synthesis',
-      title: {
-        en: 'Multilingual Voice Synthesis: Breaking Language Barriers',
-        zh: '多语言语音合成：打破语言障碍'
-      },
-      excerpt: {
-        en: 'Learn how advanced multilingual voice synthesis is making global communication more accessible and inclusive.',
-        zh: '了解先进的多语言语音合成如何使全球交流更加便捷和包容。'
-      },
-      category: {
-        en: 'Technology',
-        zh: '技术'
-      },
-      readTime: '8 min read',
-      date: '2024-08-10',
-      author: 'Voice Workshop Team',
-      featured: false
+      title: "Quantization Techniques: Making AI Models More Efficient",
+      excerpt: "Explore various quantization methods and their impact on model performance and deployment.",
+      author: "Emma Thompson",
+      date: "Dec 30, 2024",
+      readTime: "9 min read",
+      category: "Optimization",
+      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=200&fit=crop&crop=center"
     }
   ];
 
   const categories = [
-    { en: 'All', zh: '全部' },
-    { en: 'Technology', zh: '技术' },
-    { en: 'Guide', zh: '指南' },
-    { en: 'Content Creation', zh: '内容创作' },
-    { en: 'Ethics', zh: '伦理' },
-    { en: 'Accessibility', zh: '无障碍' }
+    { name: "All Posts", count: 247, active: true },
+    { name: "LoRA Techniques", count: 89 },
+    { name: "Context Understanding", count: 56 },
+    { name: "Research Papers", count: 34 },
+    { name: "Industry News", count: 23 },
+    { name: "Tutorials", count: 45 }
   ];
 
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  const filteredPosts = blogPosts.filter(post => {
-    const matchesCategory = selectedCategory === 'All' || post.category.en === selectedCategory;
-    const matchesSearch = post.title[locale].toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.excerpt[locale].toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
-
-  const featuredPosts = blogPosts.filter(post => post.featured);
-
-  const content = {
-    zh: {
-      title: '博客',
-      subtitle: '最新的AI语音技术见解、指南和行业趋势',
-      searchPlaceholder: '搜索文章...',
-      featured: '精选文章',
-      latestPosts: '最新文章',
-      readMore: '阅读更多',
-      by: '作者',
-      categories: '分类'
-    },
-    en: {
-      title: 'Blog',
-      subtitle: 'Latest insights, guides, and industry trends in AI voice technology',
-      searchPlaceholder: 'Search articles...',
-      featured: 'Featured Articles',
-      latestPosts: 'Latest Posts',
-      readMore: 'Read More',
-      by: 'By',
-      categories: 'Categories'
-    }
-  };
-
-  const t = content[locale];
+  const trendingTopics = [
+    "LoRA optimization",
+    "Context windows",
+    "Parameter efficiency",
+    "QLoRA implementation",
+    "Multi-modal AI",
+    "Transformer architecture",
+    "Attention mechanisms",
+    "Model quantization"
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="flex justify-between items-center mb-8">
-            <div></div>
-            <button
-              onClick={toggleLocale}
-              className="flex items-center gap-2 px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30 transition-colors"
-            >
-              <Globe className="w-4 h-4" />
-              <span className="text-sm font-medium">
-                {locale === 'zh' ? '中文' : 'English'}
-              </span>
-            </button>
-          </div>
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">{t.title}</h1>
-            <p className="text-xl text-indigo-100 max-w-3xl mx-auto">{t.subtitle}</p>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">LoRA & AI Research Blog</h1>
+            <p className="text-xl text-purple-100 max-w-3xl mx-auto">
+              Latest insights, research, and tutorials on LoRA, context understanding, and AI model optimization
+            </p>
+            
+            {/* Search Bar */}
+            <div className="max-w-2xl mx-auto mt-8">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input 
+                  type="text" 
+                  placeholder="Search articles, tutorials, and research..."
+                  className="w-full pl-12 pr-4 py-4 rounded-xl text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-purple-300 focus:outline-none"
+                />
+                <button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                  Search
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Search and Filters */}
-        <div className="mb-12">
-          <div className="flex flex-col md:flex-row gap-4 mb-8">
-            {/* Search */}
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input
-                type="text"
-                placeholder={t.searchPlaceholder}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white"
-              />
+        <div className="grid lg:grid-cols-4 gap-8">
+          {/* Main Content */}
+          <div className="lg:col-span-3">
+            {/* Featured Post */}
+            <section className="mb-12">
+              <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div className="aspect-video">
+                  <img 
+                    src={featuredPost.image} 
+                    alt={featuredPost.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-8">
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {featuredPost.tags.map(tag => (
+                      <span key={tag} className="text-sm font-medium text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                    <Link href="/blog/future-of-lora" className="hover:text-purple-600 transition-colors">
+                      {featuredPost.title}
+                    </Link>
+                  </h2>
+                  <p className="text-lg text-gray-600 mb-6">{featuredPost.excerpt}</p>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-6 text-sm text-gray-500">
+                      <div className="flex items-center gap-2">
+                        <User className="w-4 h-4" />
+                        {featuredPost.author}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4" />
+                        {featuredPost.date}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4" />
+                        {featuredPost.readTime}
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-4 text-sm text-gray-500">
+                      <div className="flex items-center gap-1">
+                        <Eye className="w-4 h-4" />
+                        {featuredPost.views}
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MessageCircle className="w-4 h-4" />
+                        {featuredPost.comments}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Filter Bar */}
+            <div className="flex items-center justify-between mb-8">
+              <h3 className="text-2xl font-bold text-gray-900">Recent Articles</h3>
+              <div className="flex items-center gap-4">
+                <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Filter className="w-4 h-4" />
+                  Filter
+                </button>
+                <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                  <option>Latest First</option>
+                  <option>Most Popular</option>
+                  <option>Most Viewed</option>
+                </select>
+              </div>
             </div>
+
+            {/* Recent Posts Grid */}
+            <section>
+              <div className="grid md:grid-cols-2 gap-8">
+                {recentPosts.map((post, index) => (
+                  <article key={index} className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                    <div className="aspect-video">
+                      <img 
+                        src={post.image} 
+                        alt={post.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-sm font-medium text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+                          {post.category}
+                        </span>
+                        <span className="text-sm text-gray-500">{post.readTime}</span>
+                      </div>
+                      
+                      <h3 className="text-xl font-bold text-gray-900 mb-3 hover:text-purple-600 transition-colors">
+                        <Link href={`/blog/${post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+                          {post.title}
+                        </Link>
+                      </h3>
+                      
+                      <p className="text-gray-600 mb-4">{post.excerpt}</p>
+                      
+                      <div className="flex items-center justify-between text-sm text-gray-500">
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-1">
+                            <User className="w-4 h-4" />
+                            {post.author}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Calendar className="w-4 h-4" />
+                            {post.date}
+                          </div>
+                        </div>
+                        <ArrowRight className="w-4 h-4" />
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              
+              {/* Load More */}
+              <div className="text-center mt-12">
+                <button className="bg-purple-600 text-white px-8 py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium">
+                  Load More Articles
+                </button>
+              </div>
+            </section>
           </div>
 
-          {/* Categories */}
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t.categories}</h3>
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <button
-                  key={category.en}
-                  onClick={() => setSelectedCategory(category.en)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    selectedCategory === category.en
-                      ? 'bg-purple-500 text-white'
-                      : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-gray-700'
-                  }`}
-                >
-                  {category[locale]}
+          {/* Sidebar */}
+          <div className="lg:col-span-1">
+            {/* Categories */}
+            <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
+              <h4 className="text-lg font-bold text-gray-900 mb-4">Categories</h4>
+              <div className="space-y-2">
+                {categories.map(category => (
+                  <Link 
+                    key={category.name}
+                    href={`/blog/category/${category.name.toLowerCase().replace(' ', '-')}`}
+                    className={`block px-3 py-2 rounded-lg transition-colors ${
+                      category.active 
+                        ? 'bg-purple-50 text-purple-700 font-medium' 
+                        : 'text-gray-600 hover:bg-gray-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>{category.name}</span>
+                      <span className="text-sm text-gray-400">({category.count})</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Trending Topics */}
+            <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
+              <div className="flex items-center gap-2 mb-4">
+                <TrendingUp className="w-5 h-5 text-orange-500" />
+                <h4 className="text-lg font-bold text-gray-900">Trending Topics</h4>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {trendingTopics.map(topic => (
+                  <Link 
+                    key={topic}
+                    href={`/blog/topic/${topic.replace(' ', '-')}`}
+                    className="text-sm text-gray-600 bg-gray-100 px-3 py-1 rounded-full hover:bg-purple-50 hover:text-purple-600 transition-colors"
+                  >
+                    #{topic.replace(' ', '')}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Newsletter Signup */}
+            <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl p-6 mb-8">
+              <h4 className="text-lg font-bold mb-2">Stay Updated</h4>
+              <p className="text-sm text-purple-100 mb-4">
+                Get the latest LoRA research and tutorials delivered to your inbox.
+              </p>
+              <div className="space-y-3">
+                <input 
+                  type="email" 
+                  placeholder="Your email address"
+                  className="w-full px-4 py-2 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-300"
+                />
+                <button className="w-full bg-white text-purple-600 px-4 py-2 rounded-lg hover:bg-purple-50 transition-colors font-medium">
+                  Subscribe
                 </button>
-              ))}
+              </div>
+            </div>
+
+            {/* Popular Posts */}
+            <div className="bg-white rounded-xl shadow-sm p-6">
+              <h4 className="text-lg font-bold text-gray-900 mb-4">Popular This Week</h4>
+              <div className="space-y-4">
+                {recentPosts.slice(0, 3).map((post, index) => (
+                  <Link key={index} href="#" className="block group">
+                    <div className="flex gap-3">
+                      <div className="w-16 h-16 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
+                        <img 
+                          src={post.image} 
+                          alt={post.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <h5 className="font-medium text-gray-900 group-hover:text-purple-600 transition-colors line-clamp-2">
+                          {post.title}
+                        </h5>
+                        <div className="flex items-center gap-2 text-sm text-gray-500 mt-1">
+                          <Clock className="w-3 h-3" />
+                          {post.readTime}
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Featured Posts */}
-        {featuredPosts.length > 0 && (
-          <section className="mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">{t.featured}</h2>
-            <div className="grid lg:grid-cols-2 gap-8">
-              {featuredPosts.map((post) => (
-                <article key={post.id} className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow">
-                  <div className="p-8">
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium">
-                        {post.category[locale]}
-                      </span>
-                      <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
-                        <Clock className="w-4 h-4" />
-                        {post.readTime}
-                      </div>
-                    </div>
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">
-                      {post.title[locale]}
-                    </h3>
-                    <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-                      {post.excerpt[locale]}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
-                          <User className="w-4 h-4" />
-                          <span>{t.by} {post.author}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
-                          <Calendar className="w-4 h-4" />
-                          <span>{post.date}</span>
-                        </div>
-                      </div>
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 font-medium hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
-                      >
-                        {t.readMore}
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* All Posts */}
-        <section>
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">{t.latestPosts}</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post) => (
-              <article key={post.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                <div className="p-6">
-                  <div className="flex items-center gap-4 mb-4">
-                    <span className="px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 rounded-full text-sm font-medium">
-                      {post.category[locale]}
-                    </span>
-                    <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
-                      <Clock className="w-4 h-4" />
-                      {post.readTime}
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">
-                    {post.title[locale]}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
-                    {post.excerpt[locale]}
-                  </p>
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-                      <Calendar className="w-4 h-4" />
-                      <span>{post.date}</span>
-                    </div>
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1 text-purple-600 dark:text-purple-400 font-medium hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
-                    >
-                      {t.readMore}
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   );
