@@ -7,6 +7,10 @@ import { QuickActionsCard } from "@/components/dashboard/quick-actions-card";
 export default async function DashboardPage() {
   const supabase = await createClient();
 
+  if (!supabase) {
+    return redirect("/sign-in");
+  }
+
   const {
     data: { user },
   } = await supabase.auth.getUser();

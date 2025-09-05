@@ -17,6 +17,10 @@ export default async function Login(props: { searchParams: Promise<Message> }) {
     const supabase = await createClient();
     const origin = process.env.NEXT_PUBLIC_SITE_URL;
 
+    if (!supabase) {
+      return encodedRedirect("error", "/sign-in", "Failed to initialize authentication");
+    }
+
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {

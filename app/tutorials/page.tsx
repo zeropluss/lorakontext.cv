@@ -215,7 +215,7 @@ export default function TutorialsPage() {
           <h2 className="text-3xl font-bold text-gray-900 mb-8">Browse by Category</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {tutorialCategories.map((category) => {
-              const colorClasses = {
+              const colorClasses: Record<string, string> = {
                 blue: "from-blue-50 to-blue-100 border-blue-200 text-blue-800",
                 purple: "from-purple-50 to-purple-100 border-purple-200 text-purple-800",
                 green: "from-green-50 to-green-100 border-green-200 text-green-800",
@@ -226,7 +226,7 @@ export default function TutorialsPage() {
               
               return (
                 <Link key={category.name} href={`/tutorials/category/${category.name.toLowerCase().replace(' ', '-')}`}>
-                  <div className={`bg-gradient-to-r ${colorClasses[category.color]} border-2 rounded-xl p-6 hover:scale-105 transition-transform`}>
+                  <div className={`bg-gradient-to-r ${colorClasses[category.color] || 'from-blue-50 to-blue-100 border-blue-200 text-blue-800'} border-2 rounded-xl p-6 hover:scale-105 transition-transform`}>
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="text-lg font-bold">{category.name}</h3>
                       <span className="text-sm font-medium px-2 py-1 bg-white/50 rounded">

@@ -1,31 +1,31 @@
 'use client'
 
-import { ArrowPathIcon, CloudArrowUpIcon, FingerPrintIcon, LockClosedIcon } from '@heroicons/react/24/outline'
+import { RotateCcw, CloudUpload, Fingerprint, Lock } from 'lucide-react'
 
 const features = [
   {
     name: 'Global Authentication',
     description:
       'Seamless sign-in experience for users worldwide. Support for email/password, OAuth providers, and advanced security features that work across all regions.',
-    icon: FingerPrintIcon,
+    icon: Fingerprint,
   },
   {
     name: 'Secure Payments',
     description:
       'Accept payments in multiple currencies with support for international payment methods. Our integration with Creem.io ensures smooth transactions for global customers.',
-    icon: LockClosedIcon,
+    icon: Lock,
   },
   {
     name: 'Developer Friendly',
     description:
       'Built with Next.js and TypeScript for a modern development experience. Clean code structure and comprehensive documentation to help you get started quickly.',
-    icon: CloudArrowUpIcon,
+    icon: CloudUpload,
   },
   {
     name: 'Subscription Management',
     description:
       'Ready-to-use subscription models and credit systems. Monitor usage, handle billing cycles, and manage customer accounts - all out of the box.',
-    icon: ArrowPathIcon,
+    icon: RotateCcw,
   },
 ]
 

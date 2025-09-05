@@ -7,6 +7,11 @@ export async function GET(request: Request) {
   try {
     // Get the user from the session
     const supabase = await createClient();
+    
+    if (!supabase) {
+      return new NextResponse("Authentication service unavailable", { status: 500 });
+    }
+    
     const {
       data: { user },
       error: userError,

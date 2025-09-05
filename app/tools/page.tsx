@@ -98,22 +98,22 @@ export default function ToolsPage() {
     {
       name: "HuggingFace Transformers",
       description: "Seamless integration with HuggingFace ecosystem",
-      logo: ">"
+      logo: "🤗"
     },
     {
       name: "PyTorch",
       description: "Native PyTorch support for all tools",
-      logo: "=%"
+      logo: "🔥"
     },
     {
       name: "Weights & Biases",
       description: "Experiment tracking and visualization",
-      logo: "<�"
+      logo: "🔶"
     },
     {
       name: "MLflow",
       description: "Model lifecycle management integration",
-      logo: "=�"
+      logo: "📊"
     }
   ];
 
@@ -160,7 +160,7 @@ export default function ToolsPage() {
           <div className="grid lg:grid-cols-3 gap-8">
             {featuredTools.map((tool) => {
               const Icon = tool.icon;
-              const colorClasses = {
+              const colorClasses: Record<string, string> = {
                 blue: "from-blue-600 to-blue-700 bg-blue-50 text-blue-600 border-blue-200",
                 purple: "from-purple-600 to-purple-700 bg-purple-50 text-purple-600 border-purple-200",
                 green: "from-green-600 to-green-700 bg-green-50 text-green-600 border-green-200"
@@ -168,7 +168,7 @@ export default function ToolsPage() {
               
               return (
                 <div key={tool.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                  <div className={`bg-gradient-to-r ${colorClasses[tool.color].split(' ').slice(0, 2).join(' ')} p-6 text-white`}>
+                  <div className={`bg-gradient-to-r ${colorClasses[tool.color]?.split(' ').slice(0, 2).join(' ') || 'from-blue-600 to-blue-700'} p-6 text-white`}>
                     <div className="flex items-center justify-between mb-4">
                       <Icon className="w-10 h-10" />
                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${
@@ -194,7 +194,7 @@ export default function ToolsPage() {
                     
                     <Link 
                       href={tool.href}
-                      className={`w-full bg-gradient-to-r ${colorClasses[tool.color].split(' ').slice(0, 2).join(' ')} text-white px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium text-center block flex items-center justify-center gap-2`}
+                      className={`w-full bg-gradient-to-r ${colorClasses[tool.color]?.split(' ').slice(0, 2).join(' ') || 'from-blue-600 to-blue-700'} text-white px-6 py-3 rounded-lg hover:opacity-90 transition-opacity font-medium text-center block flex items-center justify-center gap-2`}
                     >
                       Launch Tool
                       <ExternalLink className="w-4 h-4" />

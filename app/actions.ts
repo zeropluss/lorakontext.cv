@@ -19,6 +19,14 @@ export const signUpAction = async (formData: FormData) => {
     );
   }
 
+  if (!supabase) {
+    return encodedRedirect(
+      "error",
+      "/sign-up",
+      "Failed to initialize authentication"
+    );
+  }
+
   const { error } = await supabase.auth.signUp({
     email,
     password,
@@ -40,6 +48,10 @@ export const signInAction = async (formData: FormData) => {
   const password = formData.get("password") as string;
   const supabase = await createClient();
 
+  if (!supabase) {
+    return encodedRedirect("error", "/sign-in", "Failed to initialize authentication");
+  }
+
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -60,6 +72,10 @@ export const forgotPasswordAction = async (formData: FormData) => {
 
   if (!email) {
     return encodedRedirect("error", "/forgot-password", "Email is required");
+  }
+
+  if (!supabase) {
+    return encodedRedirect("error", "/forgot-password", "Failed to initialize authentication");
   }
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -108,6 +124,10 @@ export const resetPasswordAction = async (formData: FormData) => {
     );
   }
 
+  if (!supabase) {
+    return encodedRedirect("error", "/dashboard/reset-password", "Failed to initialize authentication");
+  }
+
   const { error } = await supabase.auth.updateUser({
     password: password,
   });
@@ -125,6 +145,11 @@ export const resetPasswordAction = async (formData: FormData) => {
 
 export const signOutAction = async () => {
   const supabase = await createClient();
+  
+  if (!supabase) {
+    return redirect("/sign-in");
+  }
+  
   await supabase.auth.signOut();
   return redirect("/sign-in");
 };
