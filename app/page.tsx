@@ -1,51 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Brain, Cpu, Zap, BookOpen, Users, TrendingUp, Play, Star, ArrowRight, ChevronDown } from 'lucide-react';
+import { Brain, Cpu, Zap, BookOpen, Users, TrendingUp, Play, Star, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('lora');
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <>
-
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-        {/* Navigation */}
-        <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              <div className="flex items-center gap-2">
-                <Brain className="w-8 h-8 text-indigo-600" />
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                  LoRA Kontext
-                </h1>
-              </div>
-              
-              <div className="hidden md:flex items-center space-x-8">
-                <Link href="/tutorials" className="text-gray-700 hover:text-indigo-600 font-medium">Tutorials</Link>
-                <Link href="/tools" className="text-gray-700 hover:text-indigo-600 font-medium">Tools</Link>
-                <Link href="/research" className="text-gray-700 hover:text-indigo-600 font-medium">Research</Link>
-                <Link href="/community" className="text-gray-700 hover:text-indigo-600 font-medium">Community</Link>
-                <Link href="/blog" className="text-gray-700 hover:text-indigo-600 font-medium">Blog</Link>
-                <Link 
-                  href="/get-started" 
-                  className="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium"
-                >
-                  Get Started
-                </Link>
-              </div>
-
-              <button 
-                className="md:hidden"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-              >
-                <ChevronDown className="w-6 h-6" />
-              </button>
-            </div>
-          </div>
-        </nav>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
 
         {/* Hero Section with Interactive Demo */}
         <section className="relative overflow-hidden">
@@ -369,65 +332,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="bg-gray-900 text-white py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-4 gap-8">
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <Brain className="w-8 h-8 text-indigo-400" />
-                  <h1 className="text-2xl font-bold">LoRA Kontext</h1>
-                </div>
-                <p className="text-gray-400">
-                  Advanced AI training techniques and context understanding for the next generation of intelligent systems.
-                </p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold mb-4">Learning</h4>
-                <ul className="space-y-2 text-gray-400">
-                  <li><Link href="/tutorials" className="hover:text-white">Tutorials</Link></li>
-                  <li><Link href="/guides" className="hover:text-white">Guides</Link></li>
-                  <li><Link href="/examples" className="hover:text-white">Examples</Link></li>
-                  <li><Link href="/research" className="hover:text-white">Research</Link></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold mb-4">Tools</h4>
-                <ul className="space-y-2 text-gray-400">
-                  <li><Link href="/tools/calculator" className="hover:text-white">LoRA Calculator</Link></li>
-                  <li><Link href="/tools/optimizer" className="hover:text-white">Parameter Optimizer</Link></li>
-                  <li><Link href="/tools/visualizer" className="hover:text-white">Training Visualizer</Link></li>
-                  <li><Link href="/tools/comparator" className="hover:text-white">Model Comparator</Link></li>
-                </ul>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold mb-4">Community</h4>
-                <ul className="space-y-2 text-gray-400">
-                  <li><Link href="/community" className="hover:text-white">Forum</Link></li>
-                  <li><Link href="/discord" className="hover:text-white">Discord</Link></li>
-                  <li><Link href="/github" className="hover:text-white">GitHub</Link></li>
-                  <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-              <p className="text-gray-400">© 2025 LoRA Kontext. All rights reserved.</p>
-              <div className="flex space-x-6 mt-4 md:mt-0">
-                <Link href="/privacy" className="text-gray-400 hover:text-white">Privacy</Link>
-                <Link href="/terms" className="text-gray-400 hover:text-white">Terms</Link>
-                <Link href="/contact" className="text-gray-400 hover:text-white">Contact</Link>
-              </div>
-            </div>
-          </div>
-        </footer>
-
-        {/* Tracking Script */}
-        <script defer data-domain="lorakontext.cv" src="https://click.pageview.click/js/script.js"></script>
       </div>
-    </>
   );
 }
