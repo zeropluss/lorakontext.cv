@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Brain, Cpu, Zap, BookOpen, Users, TrendingUp, Play, Star, ArrowRight, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
-import Head from 'next/head';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('lora');
@@ -11,12 +10,6 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        <title>LoRA Kontext - Advanced AI Model Fine-Tuning & Context Understanding</title>
-        <meta name="description" content="Master LoRA (Low-Rank Adaptation) techniques and context window optimization for AI models. Advanced training methods, parameter-efficient fine-tuning, and contextual AI applications." />
-        <meta name="keywords" content="LoRA, Low-Rank Adaptation, Context Windows, AI Fine-Tuning, Machine Learning, Transformer Models, Parameter Efficiency, Context Understanding, AI Training" />
-        <link rel="canonical" href="https://lorakontext.cv" />
-      </Head>
 
       <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
         {/* Navigation */}

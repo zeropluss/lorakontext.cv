@@ -10,8 +10,9 @@ const baseUrl = process.env.BASE_URL
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
-  title: "语音工坊 - Voice Workshop",
-  description: "AI语音生成网站，支持多种语音角色和中英双语",
+  title: "LoRA Kontext - Advanced AI Model Fine-Tuning & Context Understanding",
+  description: "Master LoRA (Low-Rank Adaptation) techniques and context window optimization for AI models. Advanced training methods, parameter-efficient fine-tuning, and contextual AI applications.",
+  keywords: "LoRA, Low-Rank Adaptation, Context Windows, AI Fine-Tuning, Machine Learning, Transformer Models, Parameter Efficiency, Context Understanding, AI Training",
 };
 
 export default async function RootLayout({
