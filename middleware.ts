@@ -1,8 +1,9 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
+export const runtime = 'edge';
 
 export function middleware(request: NextRequest) {
-  // Simple middleware that just continues the request
-  // Supabase auth handling moved to server components/API routes
   return NextResponse.next();
 }
 
