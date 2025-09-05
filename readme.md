@@ -1,139 +1,87 @@
-# quick-lru [![Build Status](https://travis-ci.org/sindresorhus/quick-lru.svg?branch=master)](https://travis-ci.org/sindresorhus/quick-lru) [![Coverage Status](https://coveralls.io/repos/github/sindresorhus/quick-lru/badge.svg?branch=master)](https://coveralls.io/github/sindresorhus/quick-lru?branch=master)
+# ShipAny Template One
 
-> Simple [“Least Recently Used” (LRU) cache](https://en.m.wikipedia.org/wiki/Cache_replacement_policies#Least_Recently_Used_.28LRU.29)
+Ship Any AI SaaS Startups in hours.
 
-Useful when you need to cache something and limit memory usage.
+![preview](preview.png)
 
-Inspired by the [`hashlru` algorithm](https://github.com/dominictarr/hashlru#algorithm), but instead uses [`Map`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Map) to support keys of any type, not just strings, and values can be `undefined`.
+## Quick Start
 
-## Install
+1. Clone the repository
 
-```
-$ npm install quick-lru
-```
-
-## Usage
-
-```js
-const QuickLRU = require('quick-lru');
-
-const lru = new QuickLRU({maxSize: 1000});
-
-lru.set('🦄', '🌈');
-
-lru.has('🦄');
-//=> true
-
-lru.get('🦄');
-//=> '🌈'
+```bash
+git clone https://github.com/shipanyai/shipany-template-one.git
 ```
 
-## API
+2. Install dependencies
 
-### new QuickLRU(options?)
+```bash
+pnpm install
+```
 
-Returns a new instance.
+3. Run the development server
 
-### options
+```bash
+pnpm dev
+```
 
-Type: `object`
+## Customize
 
-#### maxSize
+- Set your environment variables
 
-*Required*\
-Type: `number`
+```bash
+cp .env.example .env.development
+```
 
-The maximum number of items before evicting the least recently used items.
+- Set your theme in `src/app/theme.css`
 
-#### maxAge
+[tweakcn](https://tweakcn.com/editor/theme)
 
-Type: `number`\
-Default: `Infinity`
+- Set your landing page content in `src/i18n/pages/landing`
 
-The maximum number of milliseconds an item should remain in cache.
-By default maxAge will be Infinity, which means that items will never expire.
+- Set your i18n messages in `src/i18n/messages`
 
-Lazy expiration happens upon the next `write` or `read` call.
+## Deploy
 
-Individual expiration of an item can be specified by the `set(key, value, options)` method.
+- Deploy to Vercel
 
-#### onEviction
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshipanyai%2Fshipany-template-one&project-name=my-shipany-project&repository-name=my-shipany-project&redirect-url=https%3A%2F%2Fshipany.ai&demo-title=ShipAny&demo-description=Ship%20Any%20AI%20Startup%20in%20hours%2C%20not%20days&demo-url=https%3A%2F%2Fshipany.ai&demo-image=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FGgGSW3La8AAGJgU%3Fformat%3Djpg%26name%3Dlarge)
 
-*Optional*\
-Type: `(key, value) => void`
+- Deploy to Cloudflare
 
-Called right before an item is evicted from the cache.
+for new project, clone with branch "cloudflare"
 
-Useful for side effects or for items like object URLs that need explicit cleanup (`revokeObjectURL`).
+```shell
+git clone -b cloudflare https://github.com/shipanyai/shipany-template-one.git
+```
 
-### Instance
+for exist project, checkout to branch "cloudflare"
 
-The instance is [`iterable`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Iteration_protocols) so you can use it directly in a [`for…of`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Statements/for...of) loop.
+```shell
+git checkout cloudflare
+```
 
-Both `key` and `value` can be of any type.
+1. Customize your environment variables
 
-#### .set(key, value, options?)
+```bash
+cp .env.example .env.production
+cp wrangler.toml.example wrangler.toml
+```
 
-Set an item. Returns the instance.
+edit your environment variables in `.env.production`
 
-Individual expiration of an item can be specified with the `maxAge` option. If not specified, the global `maxAge` value will be used in case it is specified on the constructor, otherwise the item will never expire.
+and put all the environment variables under `[vars]` in `wrangler.toml`
 
-#### .get(key)
+2. Deploy
 
-Get an item.
+```bash
+npm run cf:deploy
+```
 
-#### .has(key)
+## Community
 
-Check if an item exists.
+- [ShipAny](https://shipany.ai)
+- [Documentation](https://docs.shipany.ai)
 
-#### .peek(key)
+## License
 
-Get an item without marking it as recently used.
-
-#### .delete(key)
-
-Delete an item.
-
-Returns `true` if the item is removed or `false` if the item doesn't exist.
-
-#### .clear()
-
-Delete all items.
-
-#### .resize(maxSize)
-
-Update the `maxSize`, discarding items as necessary. Insertion order is mostly preserved, though this is not a strong guarantee.
-
-Useful for on-the-fly tuning of cache sizes in live systems.
-
-#### .keys()
-
-Iterable for all the keys.
-
-#### .values()
-
-Iterable for all the values.
-
-#### .entriesAscending()
-
-Iterable for all entries, starting with the oldest (ascending in recency).
-
-#### .entriesDescending()
-
-Iterable for all entries, starting with the newest (descending in recency).
-
-#### .size
-
-The stored item count.
-
----
-
-<div align="center">
-	<b>
-		<a href="https://tidelift.com/subscription/pkg/npm-quick-lru?utm_source=npm-quick-lru&utm_medium=referral&utm_campaign=readme">Get professional support for this package with a Tidelift subscription</a>
-	</b>
-	<br>
-	<sub>
-		Tidelift helps make open source sustainable for maintainers while giving companies<br>assurances about security, maintenance, and licensing for their dependencies.
-	</sub>
-</div>
+- [ShipAny AI SaaS Boilerplate License Agreement](LICENSE)
