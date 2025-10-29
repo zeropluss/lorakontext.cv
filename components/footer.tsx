@@ -58,10 +58,10 @@ export function Footer() {
             </p>
           </div>
         </div>
-                <div className="mt-4 text-center">
-            <a href="https://crystalupscaler.com/" target="_blank" rel="nofollow" className="text-muted-foreground text-sm hover:text-primary">Crystal Upscaler</a>
-          </div>
-        
+        <div className="mt-4 text-center">
+          <a href="https://crystalupscaler.com/" target="_blank" rel="nofollow" className="text-muted-foreground text-sm hover:text-primary">Crystal Upscaler</a>
+        </div>
+      </footer>
     );
   }
 
